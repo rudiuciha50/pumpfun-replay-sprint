@@ -166,6 +166,11 @@ export const strategy: Bot = {
 
   onDone(state: BotState, done) {
     // Whatever was still open has been flattened by the harness before this line runs.
-    console.error(`done: ${done.reason}, ${state.cash} lamports cash, ${state.positions.size} open`);
+    // The book's size is the count of distinct coins the window carried, which is how a run is
+    // sanity-checked against the dataset's own manifest without touching stdout.
+    console.error(
+      `done: ${done.reason}, ${book.size} coins seen, ${state.cash} lamports cash, ` +
+        `${state.positions.size} open`,
+    );
   },
 };
